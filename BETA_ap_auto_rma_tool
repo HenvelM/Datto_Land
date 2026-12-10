@@ -42,6 +42,16 @@ for model in $AP; do
     fi
 done
 
+if grep -q 7.1 /etc/fw_core_version; then
+    mkdir /tmp/ap51
+    curl -o /tmp/ap51/ap51.ipk https://downloads.openwrt.org/releases/23.05.3/packages/aarch64_cortex-a53/packages/ap51-flash_2022.0-2_aarch64_cortex-a53.ipk
+    tar -xzf /tmp/ap51/ap51.ipk -C /tmp/ap51/
+    tar -xzf /tmp/ap51/data.tar.gz -C /tmp/ap51/
+    mv /tmp/ap51/usr/sbin/ap51-flash /sbin/ap51-flash
+    rm -rf /tmp/ap51/
+    chmod +x /sbin/ap51-flash
+fi
+
 if [ "$ref_model" = "pdu6r" ]; then
     ver="pdu6r"
 elif [ "$ref_model" = "pdu14r" ]; then
@@ -106,19 +116,6 @@ echo ""
 
 # Runs the standard commands based on the model and version of the current AP.
 # If doing a sysupgrade ensures that NG6 cannot go to NG7
-
-# For 7.1 quickly adding this now,
-
-if grep -q 7.1 /etc/fw_core_version; then
-    manual_install=true
-    mkdir /tmp/ap51
-    curl -o /tmp/ap51/ap51.ipk https://downloads.openwrt.org/releases/23.05.3/packages/aarch64_cortex-a53/packages/ap51-flash_2022.0-2_aarch64_cortex-a53.ipk
-    tar -xzf /tmp/ap51/ap51.ipk -C /tmp/ap51/
-    tar -xzf /tmp/ap51/data.tar.gz -C /tmp/ap51/
-    mv /tmp/ap51/usr/sbin/ap51-flash /sbin/ap51-flash
-    rm -rf /tmp/ap51/
-    chmod +x /sbin/ap51-flash
-fi
 
 #Sysupgrade path
 
