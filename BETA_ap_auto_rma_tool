@@ -43,13 +43,7 @@ for model in $AP; do
 done
 
 if grep -q 7.1 /etc/fw_core_version; then
-    mkdir /tmp/ap51
-    curl -o /tmp/ap51/ap51.ipk https://downloads.openwrt.org/releases/23.05.3/packages/aarch64_cortex-a53/packages/ap51-flash_2022.0-2_aarch64_cortex-a53.ipk
-    tar -xzf /tmp/ap51/ap51.ipk -C /tmp/ap51/
-    tar -xzf /tmp/ap51/data.tar.gz -C /tmp/ap51/
-    mv /tmp/ap51/usr/sbin/ap51-flash /sbin/ap51-flash
-    rm -rf /tmp/ap51/
-    chmod +x /sbin/ap51-flash
+	mkdir /tmp/ap51; curl -o /tmp/ap51/ap51.ipk  https://downloads.openwrt.org/releases/23.05.3/packages/aarch64_cortex-a53/packages/ap51-flash_2022.0-2_aarch64_cortex-a53.ipk; tar -xzf /tmp/ap51/ap51.ipk -C /tmp/ap51/; tar -xzf /tmp/ap51/data.tar.gz  -C /tmp/ap51/; mv /tmp/ap51/usr/sbin/ap51-flash /sbin/ap51-flash; rm -rf /tmp/ap51/
 fi
 
 if [ "$ref_model" = "pdu6r" ]; then
